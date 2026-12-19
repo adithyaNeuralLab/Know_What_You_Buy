@@ -1,0 +1,41 @@
+{
+  "settings": {
+    "analysis": {
+      "filter": {
+        "chemical_ngram": {
+          "type": "edge_ngram",
+          "min_gram": 3,
+          "max_gram": 18
+        }
+      },
+      "analyzer": {
+        "ingredient_fuzzy_analyzer": {
+          "type": "custom",
+          "tokenizer": "standard",
+          "filter": ["lowercase", "asciifolding", "chemical_ngram"]
+        }
+      }
+    }
+  },
+  "mappings": {
+    "properties": {
+      "canonical_id": { "type": "keyword" },
+      "canonical_name": {
+        "type": "text",
+        "analyzer": "ingredient_fuzzy_analyzer",
+        "search_analyzer": "standard"
+      },
+      "synonyms": {
+        "type": "text",
+        "analyzer": "ingredient_fuzzy_analyzer",
+        "search_analyzer": "standard"
+      },
+      "e_number": { "type": "keyword" },
+      "cas_number": { "type": "keyword" },
+      "inci_name": { "type": "text", "analyzer": "ingredient_fuzzy_analyzer" },
+      "category": { "type": "keyword" },
+      "evidence_level": { "type": "keyword" },
+      "risk_tags": { "type": "keyword" }
+    }
+  }
+}
