@@ -9,6 +9,21 @@ from __future__ import annotations
 from typing import Dict, List, Set, Tuple
 
 from app.models.schemas import ParsedIngredient, ProductRecord, RiskFlag
+import re
+
+MULTILINGUAL_ALLERGEN_PATTERNS = {
+    "wheat": r"\b(?:wheat|bl[eé]|farine\s+de\s+bl[eé]|gluten|barley|orge|rye|seigle|weizen|trigo|spelt|semolina|maida)\b",
+    "milk": r"\b(?:milk|lait|cream|cr[eèé]me|butter|beurre|whey|lactos[eé]rum|lactose|casein|cheese|fromage|yogurt|yaourt|milch|leche|skimmed\s+milk|حليب|زبدة)\b",
+    "soy": r"\b(?:soy|soya|soja|soybean|l[eé]cithine\s+de\s+soja)\b",
+    "peanut": r"\b(?:peanut|peanuts|groundnut|arachide|arachides|cacahu[eè]te|erdnuss)\b",
+    "tree_nut": r"\b(?:hazelnut|noisette|almond|amande|walnut|noix|cashew|pistachio|pecan|macadamia|tree\s+nut|fruits\s+[àa]\s+coque)\b",
+    "egg": r"\b(?:egg|eggs|oeuf|oeufs|[œo]euf|albumen|eier|huevo)\b",
+    "sesame": r"\b(?:sesame|s[eé]same|tahini)\b",
+    "mustard": r"\b(?:mustard|moutarde|senf|mostaza)\b",
+    "fish": r"\b(?:fish|poisson|tuna|salmon|anchov|cod|fisch|pescado)\b",
+    "shellfish": r"\b(?:shrimp|prawn|crab|lobster|crustacean|crustac[eé]|shellfish|crevette)\b",
+    "sulfites": r"\b(?:sulfite|sulphite|sulphur\s+dioxide|sulfur\s+dioxide|metabisulfite|metabisulphite|e22[0-8])\b",
+}
 
 # Known cross-ingredient interactions (within a product or across a user's shelf/routine)
 INGREDIENT_INTERACTIONS: List[Dict[str, str]] = [
@@ -240,6 +255,35 @@ def analyze_product_risks(
                     regulatory_source="WHO REPLACE / FSSAI",
                 )
             )
+
+    # 4b. Multilingual raw-label allergen fallback (primary ingredients only; excludes "may contain" trace clauses)
+    raw_clean = re.sub(r"[_*]", "", product.ingredients_raw or "").lower()
+    raw_primary = re.split(
+        r"\b(?:may\s+contain|peut\s+contenir|traces\s+of|traces\s+de|puede\s+contener|kann\s+spuren\s+enthalten)\b",
+        raw_clean,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0]
+    if product.category == "food" and raw_primary:
+        for allergen_key, pat in MULTILINGUAL_ALLERGEN_PATTERNS.items():
+            if allergen_key not in allergens_found and re.search(pat, raw_primary, flags=re.IGNORECASE):
+                allergens_found.add(allergen_key)
+                fid = f"allergen_lexical_{allergen_key}"
+                if fid not in seen_flag_ids:
+                    seen_flag_ids.add(fid)
+                    flags.append(
+                        RiskFlag(
+                            flag_id=fid,
+                            title=f"Allergen Present: {allergen_key.replace('_', ' ').title()}",
+                            flag_type="allergen",
+                            severity="high",
+                            ingredient_name=allergen_key.replace("_", " ").title(),
+                            hazard_summary=f"Multilingual label scan detected {allergen_key.replace('_', ' ')} term in declared ingredients.",
+                            exposure_risk_context="Verify the physical packaging for mandatory allergen bolding and cross-contact notices.",
+                            evidence_level="strong",
+                            regulatory_source="FDA / EU Annex II / FSSAI Allergen Rules",
+                        )
+                    )
 
     # 5. Intra-product Ingredient Interactions
     flags.extend(detect_interactions(canonical_ids, domain=product.category))

@@ -40,7 +40,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             evidence_level="strong",
             dose_context="WHO daily free-sugar limit: 25g–50g/day for adults.",
             cas_number="57-50-1",
-            synonyms=["sugar", "sucrose", "cane sugar", "white sugar", "invert sugar", "added sugar", "refined sugar"],
+            synonyms=["sugar", "sucrose", "cane sugar", "white sugar", "invert sugar", "added sugar", "refined sugar", "sucre", "azúcar", "zucker", "brown sugar", "glucose syrup", "dextrose"],
             condition_flags={
                 "diabetes": "Rapidly raises blood glucose (GI ~65); monitor carbohydrate budget closely.",
                 "children": "Excess free sugar increases dental caries and childhood metabolic risk.",
@@ -215,7 +215,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             dose_context="WHO recommends keeping saturated fat under 10% of total daily calories.",
             cas_number="8002-75-3",
             inci_name="ELAEIS GUINEENSIS OIL",
-            synonyms=["palm oil", "palmolein", "refined palmolein oil", "refined palm oil", "edible vegetable oil (palm)", "palm fat", "vegetable oil (palm)"],
+            synonyms=["palm oil", "palmolein", "refined palmolein oil", "refined palm oil", "edible vegetable oil (palm)", "palm fat", "vegetable oil (palm)", "huile de palme", "palmöl", "aceite de palma"],
             condition_flags={
                 "hypertension": "High saturated fat diets contribute to cardiovascular risk; prefer unsaturated oils.",
             },
@@ -331,7 +331,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             evidence_level="strong",
             dose_context="WHO adult limit: <2,000 mg sodium/day (~1 teaspoon salt).",
             cas_number="7647-14-5",
-            synonyms=["salt", "iodized salt", "iodised salt", "sodium chloride", "sea salt", "edible common salt", "rock salt"],
+            synonyms=["salt", "iodized salt", "iodised salt", "sodium chloride", "sea salt", "edible common salt", "rock salt", "sel", "salz", "sal", "sel marin"],
             condition_flags={
                 "hypertension": "High sodium directly elevates blood pressure; target <1,500 mg/day per AHA guidelines.",
             },
@@ -358,7 +358,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             cas_number="8002-43-5",
             e_number="E322",
             inci_name="LECITHIN",
-            synonyms=["soy lecithin", "soya lecithin", "lecithin", "e322", "ins 322", "emulsifier (322)", "emulsifier (e322)"],
+            synonyms=["soy lecithin", "soya lecithin", "e322", "ins 322", "emulsifier (322)", "emulsifier (e322)", "lécithines (soja)", "soja", "soy", "soya", "soybeans", "soya beans", "soy flour", "lécithine de soja"],
             allergen_groups=["soy"],
             risk_tags=["allergen_soy"],
             base_risk_penalty=2,
@@ -380,7 +380,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             hazard_vs_exposure_note="Safe for non-allergic individuals as part of a balanced diet; choosing whole grains improves fiber and glycemic control.",
             evidence_level="strong",
             dose_context="Prefer whole grains for at least half of daily grain intake.",
-            synonyms=["refined wheat flour", "maida", "wheat flour", "enriched wheat flour", "all purpose flour", "wheat"],
+            synonyms=["refined wheat flour", "maida", "wheat flour", "enriched wheat flour", "all purpose flour", "wheat", "farine de blé", "blé", "weizenmehl", "harina de trigo", "whole wheat flour", "wholemeal wheat flour", "durum wheat semolina", "semolina"],
             allergen_groups=["wheat", "gluten"],
             dietary_exclusions=["contains_gluten"],
             condition_flags={
@@ -429,7 +429,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             hazard_vs_exposure_note="Beneficial whole food unless allergic; trace amounts can trigger severe reactions in peanut allergy.",
             evidence_level="strong",
             dose_context="Major allergen across FDA, EU, and FSSAI frameworks.",
-            synonyms=["peanuts", "roasted peanuts", "groundnuts", "peanut", "arachis hypogaea"],
+            synonyms=["peanuts", "roasted peanuts", "groundnuts", "peanut", "arachis hypogaea", "arachides", "cacahuètes", "erdnüsse"],
             allergen_groups=["peanut"],
             risk_tags=["allergen_peanut", "beneficial_whole_food"],
             base_risk_penalty=-4,
@@ -451,12 +451,12 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             hazard_vs_exposure_note="Nutritious for tolerant individuals; strict avoidance required for milk protein allergy.",
             evidence_level="strong",
             dose_context="Mandatory allergen declaration globally.",
-            synonyms=["milk solids", "skimmed milk powder", "milk", "whey powder", "whole milk powder", "dairy", "casein", "butter"],
+            synonyms=["milk solids", "skimmed milk powder", "milk", "whey powder", "whole milk powder", "dairy", "casein", "butter", "cream", "whole fresh milk", "skimmed milk", "whole milk", "lait", "lait écrémé en poudre", "lait entier", "crème", "créme", "beurre", "lactosérum", "lactose", "cheese", "fromage", "yogurt", "yaourt", "buttermilk", "milch", "leche"],
             allergen_groups=["milk"],
             dietary_exclusions=["non_vegan"],
             risk_tags=["allergen_milk"],
             base_risk_penalty=0,
-            nova_marker=2,
+            nova_marker=1,
             regulatory_statuses=[
                 RegulatoryStatus("GLOBAL", "approved", notes="Major allergen under FDA, EU, and FSSAI."),
             ],
@@ -498,7 +498,7 @@ def _build_knowledge_base() -> List[IngredientEntry]:
             hazard_vs_exposure_note="Generally beneficial in minimally sweetened forms; monitor total daily caffeine (<200 mg/day in pregnancy).",
             evidence_level="strong",
             dose_context="Modest caffeine (~20–70 mg per 50g dark chocolate).",
-            synonyms=["cocoa solids", "cocoa butter", "cocoa powder", "cacao", "cocoa mass"],
+            synonyms=["cocoa solids", "cocoa butter", "cocoa powder", "cacao", "cocoa mass", "fat-reduced cocoa", "cocoa", "beurre de cacao", "pâte de cacao"],
             risk_tags=["beneficial_antioxidants"],
             base_risk_penalty=-3,
             nova_marker=1,
@@ -1097,7 +1097,9 @@ def _build_knowledge_base() -> List[IngredientEntry]:
     ]
 
 
-KNOWLEDGE_BASE: List[IngredientEntry] = _build_knowledge_base()
+from app.data.knowledge_base_extended import build_extended_knowledge_base
+
+KNOWLEDGE_BASE: List[IngredientEntry] = _build_knowledge_base() + build_extended_knowledge_base()
 KB_BY_ID: Dict[str, IngredientEntry] = {entry.canonical_id: entry for entry in KNOWLEDGE_BASE}
 
 
