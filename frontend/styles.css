@@ -25,6 +25,11 @@ body.high-contrast {
   --primary: #14b8a6;
 }
 
+body.large-text {
+  font-size: 1.22rem;
+  line-height: 1.65;
+}
+
 * { box-sizing: border-box; }
 
 body {

@@ -427,10 +427,93 @@ function setupEventListeners() {
     document.getElementById("ui-ocr-heading").textContent = t.ocrHeading;
   });
 
-  // High contrast & Text-to-Speech
+  // High contrast, Large Text Accessibility & Text-to-Speech
   document.getElementById("btn-contrast").addEventListener("click", () => {
     document.body.classList.toggle("high-contrast");
   });
+  const btnLarge = document.getElementById("btn-large-text");
+  if (btnLarge) {
+    btnLarge.addEventListener("click", () => document.body.classList.toggle("large-text"));
+  }
+
+  // Intelligence Hub v2 handlers
+  const btnAuth = document.getElementById("btn-verify-auth");
+  if (btnAuth) {
+    btnAuth.addEventListener("click", async () => {
+      const res = await apiFetch("/api/v2/intelligence/authenticity/verify", {
+        method: "POST",
+        body: JSON.stringify({
+          barcode: document.getElementById("auth-barcode").value,
+          fssai_license: document.getElementById("auth-fssai").value,
+          batch_number: document.getElementById("auth-batch").value,
+          mfg_date: document.getElementById("auth-mfg").value,
+          expiry_date: document.getElementById("auth-exp").value,
+        }),
+      });
+      document.getElementById("auth-output").innerHTML = `
+        <div class="item-card ${res.verdict === "verified_authentic" ? "sev-good" : "sev-critical"}">
+          <strong>Verdict: ${escapeHtml(res.verdict.toUpperCase())} (${res.authenticity_score}/100)</strong>
+          <p class="small">GS1 Region: ${escapeHtml(res.barcode_check.gs1_region)} • FSSAI: ${escapeHtml(res.fssai_check.note)}</p>
+          ${res.anomalies.map((a) => `<p class="small">⚠️ <strong>${escapeHtml(a.signal)}:</strong> ${escapeHtml(a.detail)}</p>`).join("")}
+        </div>
+      `;
+    });
+  }
+
+  document.querySelectorAll(".myth-sample").forEach((c) => {
+    c.addEventListener("click", () => {
+      document.getElementById("myth-input").value = c.textContent;
+      document.getElementById("btn-check-myth").click();
+    });
+  });
+  const btnMyth = document.getElementById("btn-check-myth");
+  if (btnMyth) {
+    btnMyth.addEventListener("click", async () => {
+      const res = await apiFetch("/api/v2/intelligence/misinformation/check", {
+        method: "POST",
+        body: JSON.stringify({ claim_text: document.getElementById("myth-input").value }),
+      });
+      document.getElementById("myth-output").innerHTML = `
+        <div class="item-card ${res.myth_detected ? "sev-moderate" : "sev-good"}">
+          <span class="pill">${escapeHtml(res.verdict.toUpperCase())}</span>
+          <p class="small">${escapeHtml(res.scientific_reality || res.message)}</p>
+          ${res.authorities ? `<p class="small muted">Sources: ${escapeHtml(res.authorities.join(" • "))}</p>` : ""}
+        </div>
+      `;
+    });
+  }
+
+  const btnEv = document.getElementById("btn-ev-search");
+  if (btnEv) {
+    btnEv.addEventListener("click", async () => {
+      const q = document.getElementById("ev-input").value.trim();
+      const res = await apiFetch(`/api/v2/intelligence/evidence?q=${encodeURIComponent(q)}`);
+      document.getElementById("ev-output").innerHTML = res.papers.length
+        ? res.papers.map((p) => `
+          <div class="item-card">
+            <span class="pill">Evidence: ${escapeHtml(p.evidence_strength.toUpperCase())}</span>
+            <span class="pill">${p.year}</span>
+            <strong>${escapeHtml(p.title)}</strong>
+            <p class="small"><strong>Design:</strong> ${escapeHtml(p.study_type)} | <strong>Sample:</strong> ${escapeHtml(p.sample_size)}</p>
+            <p class="small muted"><strong>Limitations:</strong> ${escapeHtml(p.limitations)}</p>
+          </div>
+        `).join("")
+        : `<p class="muted small">${escapeHtml(res.evidence_summary)}</p>`;
+    });
+  }
+
+  const btnLb = document.getElementById("btn-load-leaderboard");
+  if (btnLb) {
+    btnLb.addEventListener("click", async () => {
+      const res = await apiFetch("/api/v2/intelligence/leaderboard?jurisdiction=IN");
+      document.getElementById("leaderboard-output").innerHTML = res.leaderboard.map((b) => `
+        <div class="item-card ${b.transparency_score >= 75 ? "sev-good" : "sev-moderate"}">
+          <strong>#${b.rank} ${escapeHtml(b.brand)}</strong> — Transparency Score: <strong>${b.transparency_score}/100</strong>
+          <p class="small muted">Compliance: ${b.regulatory_compliance_rate_pct}% • Misleading Claims Flagged: ${b.misleading_claims_flagged}</p>
+        </div>
+      `).join("");
+    });
+  }
   document.getElementById("btn-tts").addEventListener("click", () => {
     if (!("speechSynthesis" in window)) return alert("Text-to-Speech not supported in this browser.");
     const a = STATE.currentAnalysis;

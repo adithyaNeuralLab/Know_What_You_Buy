@@ -9,6 +9,7 @@ from __future__ import annotations
 from typing import Any, Dict, List
 
 from app.models.schemas import ParsedIngredient, ProductRecord, RiskFlag, ScoreFactor
+from app.services.intelligence.nova_classifier import classify_nova_processing
 
 
 def _grade_from_score(score: float) -> Dict[str, str]:
@@ -76,18 +77,18 @@ def compute_health_score(
     # 2. Food-specific Nutri-Score & NOVA Processing adjustments
     nova_group = None
     if product.category == "food":
-        nova_group = max_nova
-        if ultra_processed_count >= 2:
-            nova_group = 4
-            delta = -8.0
+        nova_result = classify_nova_processing(product.ingredients_raw, parsed_ingredients)
+        nova_group = nova_result["nova_group"]
+        if nova_group == 4:
+            delta = -10.0
             score += delta
             factors.append(
                 ScoreFactor(
                     code="food_nova_4",
-                    label=f"NOVA Group 4: Ultra-Processed Formulation ({ultra_processed_count} industrial markers)",
+                    label=f"NOVA Group 4: Ultra-Processed Formulation ({len(nova_result['upf_markers_detected'])} industrial marker(s))",
                     delta=delta,
                     category="processing",
-                    explanation="Contains multiple industrial additives/extracts (e.g., synthetic dyes, HFCS, emulsifiers, flavor enhancers) characteristic of NOVA Group 4 foods.",
+                    explanation=nova_result["description"],
                     evidence_level="strong",
                     citations=[{
                         "source": "FAO / Monteiro NOVA",
@@ -99,7 +100,7 @@ def compute_health_score(
                 )
             )
         elif nova_group == 1:
-            delta = 8.0
+            delta = 10.0
             score += delta
             factors.append(
                 ScoreFactor(
@@ -107,7 +108,7 @@ def compute_health_score(
                     label="NOVA Group 1: Minimally Processed Whole Ingredients",
                     delta=delta,
                     category="processing",
-                    explanation="Composed primarily of intact, minimally processed whole foods without industrial cosmetic additives.",
+                    explanation=nova_result["description"],
                     evidence_level="strong",
                     citations=[],
                 )
@@ -115,28 +116,94 @@ def compute_health_score(
 
         if product.nutrition:
             n = product.nutrition
+            # Nutri-Score calibrated negative components (sugar, sodium, saturated fat, trans fat, energy density)
             if n.total_sugar_g >= 22.5 or n.added_sugar_g >= 15.0:
-                score -= 14.0
+                score -= 16.0
                 factors.append(
                     ScoreFactor(
                         code="nutr_high_sugar",
                         label=f"High Sugar Load ({n.total_sugar_g:.1f}g/100g)",
-                        delta=-14.0,
+                        delta=-16.0,
                         category="nutrition",
                         explanation="High free/added sugar exceeds WHO/FSSAI HFSS benchmarks.",
                         evidence_level="strong",
                         citations=[],
                     )
                 )
+            elif n.total_sugar_g >= 10.0:
+                score -= 7.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_mod_sugar",
+                        label=f"Moderate Sugar ({n.total_sugar_g:.1f}g/100g)",
+                        delta=-7.0,
+                        category="nutrition",
+                        explanation="Moderate sugar density (10–22.5g/100g).",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
             if n.sodium_mg >= 600.0:
-                score -= 10.0
+                score -= 12.0
                 factors.append(
                     ScoreFactor(
                         code="nutr_high_sodium",
                         label=f"High Sodium ({n.sodium_mg:.0f}mg/100g)",
-                        delta=-10.0,
+                        delta=-12.0,
                         category="nutrition",
                         explanation="High sodium density contributes to elevated blood pressure risk.",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
+            elif n.sodium_mg >= 300.0:
+                score -= 5.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_mod_sodium",
+                        label=f"Moderate Sodium ({n.sodium_mg:.0f}mg/100g)",
+                        delta=-5.0,
+                        category="nutrition",
+                        explanation="Moderate sodium density (300–600mg/100g).",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
+            if n.saturated_fat_g >= 10.0:
+                score -= 14.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_very_high_satfat",
+                        label=f"Very High Saturated Fat ({n.saturated_fat_g:.1f}g/100g)",
+                        delta=-14.0,
+                        category="nutrition",
+                        explanation="Exceeds 10g/100g saturated fat threshold linked to elevated LDL cholesterol.",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
+            elif n.saturated_fat_g >= 5.0:
+                score -= 8.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_high_satfat",
+                        label=f"High Saturated Fat ({n.saturated_fat_g:.1f}g/100g)",
+                        delta=-8.0,
+                        category="nutrition",
+                        explanation="Exceeds UK/WHO 5g/100g high saturated fat benchmark.",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
+            if n.energy_kcal >= 450.0:
+                score -= 8.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_high_energy",
+                        label=f"High Energy Density ({n.energy_kcal:.0f} kcal/100g)",
+                        delta=-8.0,
+                        category="nutrition",
+                        explanation="Calorie-dense formulation (>=450 kcal/100g); watch portion sizes.",
                         evidence_level="strong",
                         citations=[],
                     )
@@ -154,6 +221,7 @@ def compute_health_score(
                         citations=[],
                     )
                 )
+            # Nutri-Score positive components (fiber, protein, low-sugar & low-sat-fat balance)
             if n.fiber_g >= 6.0:
                 score += 8.0
                 factors.append(
@@ -163,6 +231,19 @@ def compute_health_score(
                         delta=8.0,
                         category="nutrition",
                         explanation="High fiber supports glycemic moderation, satiety, and gut microbiome health.",
+                        evidence_level="strong",
+                        citations=[],
+                    )
+                )
+            elif n.fiber_g >= 3.0:
+                score += 4.0
+                factors.append(
+                    ScoreFactor(
+                        code="nutr_source_fiber",
+                        label=f"Source of Dietary Fiber ({n.fiber_g:.1f}g/100g)",
+                        delta=4.0,
+                        category="nutrition",
+                        explanation="Provides meaningful dietary fiber (>=3g/100g).",
                         evidence_level="strong",
                         citations=[],
                     )
