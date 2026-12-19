@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="description" content="Know What You Buy — Evidence-based ingredient transparency for foods, cosmetics, and household products." />
+  <title>Know What You Buy — Product Transparency Platform</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">KWYB</span>
+        <div>
+          <h1 id="ui-app-title">Know What You Buy</h1>
+          <p id="ui-app-subtitle" class="subtitle">Evidence-based ingredient &amp; health transparency</p>
+        </div>
+      </div>
+
+      <div class="header-controls" role="region" aria-label="Language and accessibility controls">
+        <select id="lang-select" aria-label="Select Language">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी (Hindi)</option>
+          <option value="ta">தமிழ் (Tamil)</option>
+          <option value="kn">ಕನ್ನಡ (Kannada)</option>
+          <option value="bn">বাংলা (Bengali)</option>
+        </select>
+        <button id="btn-tts" class="icon-btn" type="button" title="Read summary aloud (Text-to-Speech)" aria-label="Read verdict aloud">
+          🔊 Listen
+        </button>
+        <button id="btn-contrast" class="icon-btn" type="button" title="Toggle high contrast mode" aria-label="Toggle high contrast">
+          ◐ Contrast
+        </button>
+      </div>
+    </div>
+
+    <nav class="tab-nav" aria-label="Primary sections">
+      <button class="tab-btn active" data-tab="scan">📷 Scan &amp; OCR</button>
+      <button class="tab-btn" data-tab="profile">👤 Family Profile</button>
+      <button class="tab-btn" data-tab="compare">⚖️ Compare</button>
+      <button class="tab-btn" data-tab="shelf">🧴 Pantry &amp; Shelf</button>
+      <button class="tab-btn" data-tab="assistant">💬 Ask Evidence</button>
+      <button class="tab-btn" data-tab="recalls">🔔 Recalls &amp; Contribute</button>
+    </nav>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Active Family Profile Banner -->
+    <div id="active-profile-bar" class="profile-banner" role="status">
+      <span>Active Profile: <strong id="active-profile-label">Primary Adult (IN)</strong></span>
+      <span id="offline-indicator" class="pill pill-green">Online • Offline Cache Ready</span>
+    </div>
+
+    <!-- TAB 1: SCAN & OCR -->
+    <section id="tab-scan" class="tab-panel active">
+      <div class="card-grid two-col">
+        <div class="card">
+          <h2 id="ui-scan-heading">1. Barcode Lookup (EAN / UPC)</h2>
+          <p class="muted">Scan via camera or test instant lookup across Packaged Foods, Cosmetics, and Household products.</p>
+          <div class="input-row">
+            <input id="barcode-input" type="text" inputmode="numeric" placeholder="e.g. 8901058851234" aria-label="Barcode number" />
+            <button id="btn-scan-barcode" class="btn-primary" type="button">Analyze</button>
+          </div>
+          <div class="quick-samples">
+            <span class="muted small">Try sample products:</span>
+            <button class="chip" data-barcode="8901058851234">🥣 Choco Cereal (Food)</button>
+            <button class="chip" data-barcode="8901058859990">🌾 Oats &amp; Cacao (Food)</button>
+            <button class="chip" data-barcode="012000161155">⚡ Diet Energy Drink</button>
+            <button class="chip" data-barcode="3337875597357">🧴 Retinol + AHA Serum</button>
+            <button class="chip" data-barcode="3337875599900">💧 Niacinamide Barrier Serum</button>
+            <button class="chip" data-barcode="019200793292">🧼 Bleach Tile Cleaner</button>
+            <button class="chip" data-barcode="019200799997">🌿 Plant Multi-Surface Spray</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 id="ui-ocr-heading">2. Label Photo OCR &amp; Manual Repair</h2>
+          <p class="muted">Upload a label image or paste raw noisy OCR output to test section isolation, chemical spell-repair, and confidence flagging.</p>
+          <div class="input-row">
+            <select id="ocr-category" aria-label="Product Category">
+              <option value="food">Packaged Food</option>
+              <option value="cosmetics">Cosmetics / Skincare</option>
+              <option value="household">Household Cleaner</option>
+            </select>
+            <button id="btn-load-noisy-ocr" class="btn-secondary" type="button">Load Noisy Label Sample</button>
+          </div>
+          <textarea id="ocr-textarea" rows="4" placeholder="Paste label text (e.g., Ingredients: Refined Wheat Flour, S0dium Benz0ate (E2ll), Tartrazlne...)" aria-label="OCR Ingredient Text"></textarea>
+          <div class="input-row">
+            <button id="btn-run-ocr" class="btn-primary" type="button">Run OCR Pipeline &amp; Score</button>
+          </div>
+          <div id="ocr-confidence-box" class="ocr-box hidden" role="region" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <!-- RESULTS DASHBOARD -->
+      <div id="results-dashboard" class="hidden" aria-live="polite">
+        <div class="card score-hero">
+          <div class="score-ring-wrap">
+            <div id="score-ring" class="score-ring green">
+              <span id="score-number">--</span>
+              <small>/ 100</small>
+            </div>
+            <div id="score-grade-pill" class="pill pill-green">Grade A</div>
+          </div>
+          <div class="score-meta">
+            <div class="badge-row">
+              <span id="prod-category-badge" class="pill">Food</span>
+              <span id="prod-nova-badge" class="pill hidden">NOVA 4</span>
+              <span id="prod-compat-badge" class="pill">Compatible</span>
+            </div>
+            <h2 id="prod-title">Product Name</h2>
+            <p id="prod-brand" class="muted"></p>
+            <p id="prod-verdict" class="verdict-text"></p>
+            <div class="action-row">
+              <button id="btn-add-shelf" class="btn-secondary" type="button">+ Add to Pantry / Shelf</button>
+              <button id="btn-open-evidence" class="btn-secondary" type="button">🔍 Score Formula &amp; Factors</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personalized & General Risk Flags -->
+        <div id="flags-section" class="card">
+          <h3>⚠️ Personalized Alerts &amp; Regulatory Risk Flags</h3>
+          <p class="muted small">Distinguishes <strong>Hazard</strong> from <strong>Risk at Typical Exposure</strong>, with evidence grade and official agency sources.</p>
+          <div id="flags-list" class="stack"></div>
+        </div>
+
+        <!-- Score Factor Breakdown -->
+        <div id="factors-section" class="card">
+          <h3>📊 Transparent Score Breakdown (Tap any factor for citations)</h3>
+          <p id="formula-label" class="muted small"></p>
+          <div id="factors-list" class="stack"></div>
+        </div>
+
+        <!-- Greenwashing & Claims Verification -->
+        <div id="claims-section" class="card">
+          <h3>🔎 Front-of-Pack Claims &amp; Greenwashing Audit</h3>
+          <div id="claims-list" class="stack"></div>
+        </div>
+
+        <!-- Expandable Ingredient Cards -->
+        <div id="ingredients-section" class="card">
+          <h3>🧪 Plain-Language Ingredient Breakdown (Descending by Weight)</h3>
+          <div id="ingredients-list" class="stack"></div>
+        </div>
+
+        <!-- Sustainability & Ethical Indicators -->
+        <div id="sustainability-section" class="card">
+          <h3>🌍 Sustainability &amp; Ethical Indicators</h3>
+          <div id="sustainability-badges" class="badge-row"></div>
+        </div>
+
+        <!-- Safer Non-Sponsored Alternatives -->
+        <div id="alternatives-section" class="card">
+          <h3>✅ Safer Alternatives (100% Non-Sponsored)</h3>
+          <p class="muted small">Ranked strictly by evidence-based score gain, personal profile compatibility, and local availability.</p>
+          <div id="alternatives-list" class="card-grid two-col"></div>
+        </div>
+
+        <!-- Mandatory Medical Disclaimer -->
+        <div class="disclaimer-box" role="note">
+          <strong>Medical &amp; Informational Disclaimer:</strong>
+          <span id="disclaimer-text"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PERSONALIZATION & FAMILY MODE -->
+    <section id="tab-profile" class="tab-panel">
+      <div class="card">
+        <h2>👤 Personalization &amp; Family Mode</h2>
+        <p class="muted">Switch between family members or customize allergies, diet, pregnancy, medical conditions, and skin type. Stored minimally &amp; encrypted (GDPR &amp; India DPDP Act compliant).</p>
+
+        <div class="quick-samples">
+          <span class="muted small">Quick Family Presets:</span>
+          <button class="chip preset-btn" data-preset="adult">Primary Adult</button>
+          <button class="chip preset-btn" data-preset="pregnant">🤰 Expectant Mother</button>
+          <button class="chip preset-btn" data-preset="diabetic">🩺 Diabetes + Hypertension</button>
+          <button class="chip preset-btn" data-preset="child_allergy">🧒 Child (Peanut Allergy)</button>
+          <button class="chip preset-btn" data-preset="vegan_sensitive">🌱 Vegan + Sensitive/Eczema Skin</button>
+        </div>
+
+        <form id="profile-form" class="form-grid">
+          <label>
+            Profile Name
+            <input id="pf-name" type="text" value="Primary Adult" />
+          </label>
+          <label>
+            Jurisdiction
+            <select id="pf-jurisdiction">
+              <option value="IN">India (FSSAI / BIS)</option>
+              <option value="EU">European Union (EFSA / CosIng)</option>
+              <option value="US">United States (FDA / CPSC)</option>
+            </select>
+          </label>
+          <label>
+            Age Group
+            <select id="pf-age">
+              <option value="adult">Adult</option>
+              <option value="infant">Infant (&lt;3 yrs)</option>
+              <option value="child">Child</option>
+              <option value="elderly">Elderly</option>
+            </select>
+          </label>
+          <label>
+            Skin Type
+            <select id="pf-skin">
+              <option value="normal">Normal</option>
+              <option value="sensitive">Sensitive</option>
+              <option value="dry">Dry</option>
+              <option value="oily">Oily</option>
+              <option value="acne_prone">Acne-Prone</option>
+            </select>
+          </label>
+          <fieldset class="checkbox-group">
+            <legend>Allergies</legend>
+            <label><input type="checkbox" name="allergy" value="peanut" /> Peanut</label>
+            <label><input type="checkbox" name="allergy" value="milk" /> Milk</label>
+            <label><input type="checkbox" name="allergy" value="soy" /> Soy</label>
+            <label><input type="checkbox" name="allergy" value="wheat" /> Wheat / Gluten</label>
+            <label><input type="checkbox" name="allergy" value="fragrance" /> Fragrance</label>
+          </fieldset>
+          <fieldset class="checkbox-group">
+            <legend>Dietary Choices</legend>
+            <label><input type="checkbox" name="diet" value="vegan" /> Vegan</label>
+            <label><input type="checkbox" name="diet" value="vegetarian" /> Vegetarian</label>
+            <label><input type="checkbox" name="diet" value="halal" /> Halal</label>
+            <label><input type="checkbox" name="diet" value="gluten_free" /> Gluten-Free</label>
+          </fieldset>
+          <fieldset class="checkbox-group">
+            <legend>Medical &amp; Life Stage</legend>
+            <label><input type="checkbox" name="condition" value="diabetes" /> Diabetes</label>
+            <label><input type="checkbox" name="condition" value="hypertension" /> Hypertension</label>
+            <label><input type="checkbox" name="condition" value="celiac" /> Celiac Disease</label>
+            <label><input type="checkbox" name="condition" value="eczema" /> Eczema</label>
+            <label><input type="checkbox" name="condition" value="asthma" /> Asthma</label>
+            <label><input type="checkbox" id="pf-pregnant" /> Pregnant / Lactating</label>
+            <label><input type="checkbox" id="pf-children" /> Children in Household</label>
+          </fieldset>
+          <div class="action-row">
+            <button type="submit" class="btn-primary">Save &amp; Re-Analyze Product</button>
+            <button id="btn-erase-privacy" type="button" class="btn-danger">Delete My Profile Data (DPDP/GDPR)</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- TAB 3: SIDE-BY-SIDE COMPARISON -->
+    <section id="tab-compare" class="tab-panel">
+      <div class="card">
+        <h2>⚖️ Side-by-Side Product Comparison</h2>
+        <div class="input-row">
+          <select id="cmp-prod-1" aria-label="Product 1"></select>
+          <select id="cmp-prod-2" aria-label="Product 2"></select>
+          <button id="btn-compare" class="btn-primary" type="button">Compare</button>
+        </div>
+        <div id="compare-output" class="compare-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: PANTRY & COSMETIC SHELF CUMULATIVE EXPOSURE -->
+    <section id="tab-shelf" class="tab-panel">
+      <div class="card">
+        <h2>🧴 Pantry &amp; Cosmetic Shelf — Cumulative Exposure &amp; Interactions</h2>
+        <p class="muted">Track daily sugar, sodium, caffeine, repeated additives, and cross-product ingredient interactions (e.g., Bleach + Acidic Spray or Retinol + AHA).</p>
+        <div id="shelf-items" class="badge-row"></div>
+        <div class="action-row">
+          <button id="btn-analyze-shelf" class="btn-primary" type="button">Analyze Cumulative Exposure</button>
+          <button id="btn-load-demo-shelf" class="btn-secondary" type="button">Load Demo Shelf</button>
+        </div>
+        <div id="shelf-output" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5: GROUNDED RAG ASSISTANT -->
+    <section id="tab-assistant" class="tab-panel">
+      <div class="card">
+        <h2>💬 Evidence-Grounded Assistant (RAG)</h2>
+        <p class="muted">Ask questions about the scanned product or any ingredient. Answers are strictly grounded in our curated regulatory Knowledge Base with citations—never hallucinated.</p>
+        <div class="quick-samples">
+          <button class="chip rag-sample">Is this safe during pregnancy?</button>
+          <button class="chip rag-sample">Why is Sodium Benzoate (E211) flagged?</button>
+          <button class="chip rag-sample">Is Aspartame carcinogenic or safe at normal intake?</button>
+          <button class="chip rag-sample">Is Maltodextrin safe for diabetes?</button>
+        </div>
+        <div class="input-row">
+          <input id="rag-input" type="text" placeholder="Ask e.g. 'Is Retinol safe during pregnancy?'" aria-label="Ask evidence assistant" />
+          <button id="btn-rag-ask" class="btn-primary" type="button">Ask</button>
+        </div>
+        <div id="rag-output" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 6: RECALLS & CROWDSOURCING -->
+    <section id="tab-recalls" class="tab-panel">
+      <div class="card-grid two-col">
+        <div class="card">
+          <h2>🔔 Regulatory Change &amp; Recall Feed</h2>
+          <p class="muted">Live safety notices from FSSAI, FDA, European Commission/SCCS, and CPSC.</p>
+          <div id="recalls-list" class="stack"></div>
+        </div>
+        <div class="card">
+          <h2>📸 Product Not Found — Contribute Label</h2>
+          <p class="muted">Submit front pack, ingredient back panel, and barcode details for automated + expert moderation.</p>
+          <form id="crowdsource-form" class="stack">
+            <input id="cs-barcode" type="text" placeholder="Barcode (EAN/UPC)" required />
+            <input id="cs-name" type="text" placeholder="Product Name" required />
+            <input id="cs-brand" type="text" placeholder="Brand" required />
+            <select id="cs-cat">
+              <option value="food">Packaged Food</option>
+              <option value="cosmetics">Cosmetics</option>
+              <option value="household">Household</option>
+            </select>
+            <textarea id="cs-ingredients" rows="3" placeholder="Ingredients text from back of pack"></textarea>
+            <button type="submit" class="btn-primary">Submit for Moderation</button>
+          </form>
+          <div id="crowdsource-status" class="muted small"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>Know What You Buy • Non-Sponsored Consumer Transparency • GDPR &amp; India DPDP Act Compliant</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
