@@ -1,0 +1,170 @@
+openapi: 3.1.0
+info:
+  title: Know What You Buy — Consumer Health & Product Transparency API
+  version: 1.0.0
+  description: >
+    Evidence-based barcode lookup, OCR label normalization, transparent health scoring,
+    personalized risk alerts, greenwashing claim verification, cumulative shelf exposure
+    tracking, and strictly grounded RAG Q&A.
+servers:
+  - url: http://localhost:8000
+    description: Local Development Server
+paths:
+  /health:
+    get:
+      summary: Health check and Knowledge Base audit version
+      responses:
+        "200":
+          description: Healthy service status
+  /api/v1/products:
+    get:
+      summary: List verified products in catalog
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [all, food, cosmetics, household]
+      responses:
+        "200":
+          description: List of products
+  /api/v1/scan/barcode:
+    post:
+      summary: Scan EAN/UPC barcode and return full evidence-based transparency analysis
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [barcode]
+              properties:
+                barcode: { type: string, example: "8901058851234" }
+                allow_live_remote: { type: boolean, default: false }
+                profile: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200":
+          description: Barcode lookup result and product transparency analysis
+  /api/v1/scan/ocr:
+    post:
+      summary: Process label OCR text (isolation, chemical spell-repair, confidence scoring, analysis)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [raw_ocr_text]
+              properties:
+                raw_ocr_text: { type: string }
+                product_name: { type: string }
+                category: { type: string, enum: [food, cosmetics, household] }
+                profile: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200":
+          description: OCR confidence telemetry and product analysis
+  /api/v1/compare:
+    post:
+      summary: Compare two or more products side by side
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_ids]
+              properties:
+                product_ids:
+                  type: array
+                  minItems: 2
+                  items: { type: string }
+                profile: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200":
+          description: Side-by-side comparison and recommended match
+  /api/v1/shelf/exposure:
+    post:
+      summary: Compute cumulative daily intake and cross-product ingredient interactions
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [product_ids]
+              properties:
+                product_ids:
+                  type: array
+                  items: { type: string }
+                profile: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200":
+          description: Cumulative exposure metrics and interaction alerts
+  /api/v1/assistant/ask:
+    post:
+      summary: Ask a question grounded strictly in the curated Knowledge Base (RAG)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [question]
+              properties:
+                question: { type: string, example: "Is this serum safe during pregnancy?" }
+                product_id: { type: string }
+                profile: { $ref: "#/components/schemas/UserProfile" }
+      responses:
+        "200":
+          description: Citation-backed answer with evidence grades and medical disclaimer
+  /api/v1/recalls:
+    get:
+      summary: Retrieve official agency recalls and regulatory change notices
+      parameters:
+        - name: jurisdiction
+          in: query
+          schema: { type: string, enum: [ALL, IN, US, EU] }
+        - name: category
+          in: query
+          schema: { type: string, enum: [all, food, cosmetics, household] }
+      responses:
+        "200":
+          description: Recall and regulatory alert feed
+  /api/v1/crowdsource/product:
+    post:
+      summary: Submit a missing product with front, back, and barcode photo references
+      responses:
+        "200":
+          description: Submission queued for moderation
+  /api/v1/privacy/erase/{user_id}:
+    delete:
+      summary: Right to Erasure under GDPR Art. 17 & India DPDP Act Sec. 12
+      parameters:
+        - name: user_id
+          in: path
+          required: true
+          schema: { type: string }
+      responses:
+        "200":
+          description: Confirmation of erasure
+components:
+  schemas:
+    UserProfile:
+      type: object
+      properties:
+        display_name: { type: string }
+        jurisdiction: { type: string, enum: [IN, US, EU] }
+        language: { type: string, enum: [en, hi, ta, kn, bn] }
+        age_group: { type: string, enum: [infant, child, teen, adult, elderly] }
+        skin_type: { type: string, enum: [normal, sensitive, oily, dry, acne_prone] }
+        allergies:
+          type: array
+          items: { type: string }
+        dietary_preferences:
+          type: array
+          items: { type: string }
+        medical_conditions:
+          type: array
+          items: { type: string }
+        is_pregnant_or_lactating: { type: boolean }
+        children_in_household: { type: boolean }

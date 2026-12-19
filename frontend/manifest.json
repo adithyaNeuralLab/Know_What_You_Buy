@@ -1,0 +1,9 @@
+{
+  "name": "Know What You Buy — Product Transparency",
+  "short_name": "KWYB",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f6faf9",
+  "theme_color": "#0f766e",
+  "description": "Scan barcodes or labels to get evidence-based ingredient explanations, health scores, personalized risk warnings, and safer alternatives."
+}
