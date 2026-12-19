@@ -1,0 +1,23 @@
+# Core API & Validation
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+
+# Database, Caching & Search (Production Stack)
+sqlalchemy>=2.0.35
+psycopg[binary]>=3.2.0
+pgvector>=0.3.5
+redis>=5.1.0
+elasticsearch>=8.15.0
+
+# OCR, Image Preprocessing & NLP/NER (Optional Production Extras)
+# opencv-python-headless>=4.10.0
+# pytesseract>=0.3.13
+# paddleocr>=2.9.0
+# rapidfuzz>=3.10.0
+# transformers>=4.46.0
+
+# Testing & Quality
+pytest>=8.3.0
+httpx>=0.27.0
+ruff>=0.7.0
