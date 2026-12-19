@@ -1,0 +1,43 @@
+name: Know What You Buy CI
+
+on:
+  push:
+    branches: [main, develop, "phase/*"]
+  pull_request:
+    branches: [main, develop]
+
+jobs:
+  backend-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Core Intelligence & API Verification Suite
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify Python Syntax & Static Imports
+        run: python3 -m compileall -q backend tests
+
+  frontend-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate Frontend JS & JSON Manifests
+        run: |
+          node --check frontend/app.js
+          node --check frontend/sw.js
+          node --check browser-extension/content.js
+          python3 -m json.tool frontend/manifest.json > /dev/null
+          python3 -m json.tool browser-extension/manifest.json > /dev/null
+          python3 -m json.tool database/elasticsearch_mappings.json > /dev/null

@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Know What You Buy — E-Commerce Ingredient Scorer",
+  "version": "0.3.0",
+  "description": "Scores packaged foods, cosmetics, and household products inline while shopping online using evidence-based regulatory data.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": ["http://localhost:8000/*", "https://api.knowwhatyoubuy.org/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Know What You Buy Score"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.amazon.in/*", "*://*.amazon.com/*", "*://*.bigbasket.com/*", "*://*.nykaa.com/*", "*://*.blinkit.com/*"],
+      "js": ["content.js"]
+    }
+  ]
+}
