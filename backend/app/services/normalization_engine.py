@@ -43,7 +43,9 @@ class NormalizationIndex:
                 self.exact_map[syn.lower().strip()] = (entry, "synonym")
 
     def resolve(self, raw_name: str) -> Tuple[Optional[IngredientEntry], float, str]:
-        cleaned = re.sub(r"\s+", " ", raw_name).strip().strip(".;:*")
+        # Strip Open Food Facts markdown allergen emphasis markers (_wheat_, *milk*) and whitespace
+        cleaned = re.sub(r"[_*`~]", "", raw_name)
+        cleaned = re.sub(r"\s+", " ", cleaned).strip().strip(".;:*")
         low = cleaned.lower()
 
         # 1. CAS number lookup
@@ -73,17 +75,22 @@ class NormalizationIndex:
 
         # 5. Substring / contained synonym check for multi-word descriptive labels
         for key, (entry, via) in self.exact_map.items():
-            if len(key) >= 6 and re.search(rf"\b{re.escape(key)}\b", stripped_parens or low):
+            if len(key) >= 4 and re.search(rf"\b{re.escape(key)}\b", stripped_parens or low):
                 return entry, 0.92, f"contained_{via}"
 
-        # 6. Fuzzy matching fallback for slight spelling/OCR variations
+        # 6. Fuzzy matching fallback with chemical suffix guard (-ate vs -ite vs -ide)
         keys = list(self.exact_map.keys())
         target = stripped_parens or low
-        if len(target) >= 5:
-            matches = difflib.get_close_matches(target, keys, n=1, cutoff=0.82)
-            if matches:
-                entry, _ = self.exact_map[matches[0]]
-                ratio = difflib.SequenceMatcher(None, target, matches[0]).ratio()
+        if len(target) >= 6:
+            matches = difflib.get_close_matches(target, keys, n=3, cutoff=0.88)
+            for m in matches:
+                # Guard against dangerous chemical ion confusions (sulfate != sulfite, nitrate != nitrite)
+                if (target.endswith("ates") or target.endswith("ate")) and (m.endswith("ites") or m.endswith("ite")):
+                    continue
+                if (target.endswith("ites") or target.endswith("ite")) and (m.endswith("ates") or m.endswith("ate")):
+                    continue
+                entry, _ = self.exact_map[m]
+                ratio = difflib.SequenceMatcher(None, target, m).ratio()
                 return entry, round(ratio, 3), "fuzzy"
 
         return None, 0.0, "unknown"
@@ -133,8 +140,16 @@ def parse_and_normalize_ingredients(ingredients_raw: str) -> List[ParsedIngredie
     if not ingredients_raw or not ingredients_raw.strip():
         return []
 
-    # Strip leading "Ingredients:" if user pasted full block
-    body = re.sub(r"^\s*(?:ingredients|inci|composition)\s*[:\-]\s*", "", ingredients_raw.strip(), flags=re.IGNORECASE)
+    # Strip leading "Ingredients:" and markdown emphasis markers
+    body = re.sub(r"[_*]", "", ingredients_raw.strip())
+    body = re.sub(r"^\s*(?:ingredients|ingr[eé]dients|ingredientes|zutaten|inci|composition)\s*[:\-]\s*", "", body, flags=re.IGNORECASE)
+    # Strip trailing cross-contamination ("May contain..." / "Peut contenir...") clauses so they aren't parsed as primary ingredients
+    body = re.split(
+        r"\b(?:may\s+contain|peut\s+contenir|traces\s+of|traces\s+de|puede\s+contener|kann\s+spuren\s+enthalten)\b",
+        body,
+        maxsplit=1,
+        flags=re.IGNORECASE,
+    )[0].strip(" .;,:")
 
     parsed: List[ParsedIngredient] = []
     top_items = _split_top_level(body)

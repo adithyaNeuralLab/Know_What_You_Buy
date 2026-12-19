@@ -24,16 +24,20 @@ from app.services.crowdsourcing_service import (
 from app.services.cumulative_exposure import analyze_shelf_exposure
 from app.services.ocr_pipeline import run_ocr_pipeline
 from app.services.rag_assistant import answer_grounded_question
+from app.api_v2_routes import router as intelligence_v2_router
 
 app = FastAPI(
     title="Know What You Buy — Consumer Health & Product Transparency API",
-    version="1.0.0",
+    version="2.0.0",
     description=(
-        "Evidence-based barcode scanning, label OCR normalization, transparent health scoring, "
-        "personalized risk warnings, greenwashing claim detection, cumulative shelf exposure tracking, "
-        "and grounded RAG Q&A for packaged foods, cosmetics, and household products."
+        "Unified KWYB Intelligence Engine: barcode/OCR/visual scanning, authenticity verification, "
+        "WHO/ICMR-NIN/FSSAI nutrition intelligence, NOVA classification, explainable AI scoring with "
+        "uncertainty intervals, child safety, smart cart & family profiles, misinformation checking, "
+        "scientific evidence explorer, and grounded RAG Q&A."
     ),
 )
+
+app.include_router(intelligence_v2_router)
 
 app.add_middleware(
     CORSMiddleware,

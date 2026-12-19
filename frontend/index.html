@@ -36,6 +36,9 @@
         <button id="btn-contrast" class="icon-btn" type="button" title="Toggle high contrast mode" aria-label="Toggle high contrast">
           ◐ Contrast
         </button>
+        <button id="btn-large-text" class="icon-btn" type="button" title="Toggle large text accessibility mode" aria-label="Toggle large text mode">
+          A+ Large
+        </button>
       </div>
     </div>
 
@@ -45,6 +48,7 @@
       <button class="tab-btn" data-tab="compare">⚖️ Compare</button>
       <button class="tab-btn" data-tab="shelf">🧴 Pantry &amp; Shelf</button>
       <button class="tab-btn" data-tab="assistant">💬 Ask Evidence</button>
+      <button class="tab-btn" data-tab="intelligence">🧠 Intelligence Hub</button>
       <button class="tab-btn" data-tab="recalls">🔔 Recalls &amp; Contribute</button>
     </nav>
   </header>
@@ -293,6 +297,61 @@
           <button id="btn-rag-ask" class="btn-primary" type="button">Ask</button>
         </div>
         <div id="rag-output" class="stack"></div>
+      </div>
+    </section>
+
+    <!-- TAB 5B: KWYB INTELLIGENCE HUB -->
+    <section id="tab-intelligence" class="tab-panel">
+      <div class="card-grid two-col">
+        <div class="card">
+          <h2>🛡️ Product Authenticity &amp; FSSAI Check</h2>
+          <p class="muted small">Verify GS1 barcode checksum, 14-digit FSSAI license, batch recall match, and expiry dates.</p>
+          <div class="stack">
+            <input id="auth-barcode" type="text" value="8901058851234" placeholder="Barcode (EAN/UPC)" />
+            <input id="auth-fssai" type="text" value="10012022000123" placeholder="14-digit FSSAI License" />
+            <input id="auth-batch" type="text" value="BATCH-IN-2026-884" placeholder="Batch / Lot Code" />
+            <div class="input-row">
+              <input id="auth-mfg" type="text" value="2026-06-01" placeholder="MFG YYYY-MM-DD" />
+              <input id="auth-exp" type="text" value="2027-06-01" placeholder="EXP YYYY-MM-DD" />
+            </div>
+            <button id="btn-verify-auth" class="btn-primary" type="button">Verify Authenticity</button>
+          </div>
+          <div id="auth-output" class="stack" style="margin-top:10px;"></div>
+        </div>
+
+        <div class="card">
+          <h2>🧪 Viral Myth &amp; Misinformation Fact-Checker</h2>
+          <p class="muted small">Check viral social-media claims about ingredients against authoritative science.</p>
+          <div class="quick-samples">
+            <button class="chip myth-sample">SLS causes cancer in shampoo</button>
+            <button class="chip myth-sample">MSG causes brain damage</button>
+            <button class="chip myth-sample">Titanium dioxide in sunscreen is banned</button>
+          </div>
+          <div class="input-row">
+            <input id="myth-input" type="text" placeholder="Paste viral claim..." />
+            <button id="btn-check-myth" class="btn-primary" type="button">Fact-Check</button>
+          </div>
+          <div id="myth-output" class="stack"></div>
+        </div>
+      </div>
+
+      <div class="card-grid two-col">
+        <div class="card">
+          <h2>📚 Scientific Evidence Explorer</h2>
+          <p class="muted small">Peer-reviewed trials &amp; toxicology assessments (PubMed, OpenAlex, Crossref, EFSA) with study design &amp; limitations.</p>
+          <div class="input-row">
+            <input id="ev-input" type="text" value="aspartame" placeholder="e.g., aspartame, retinol, sodium benzoate" />
+            <button id="btn-ev-search" class="btn-primary" type="button">Explore Papers</button>
+          </div>
+          <div id="ev-output" class="stack"></div>
+        </div>
+
+        <div class="card">
+          <h2>🏆 Public Brand Transparency Leaderboard</h2>
+          <p class="muted small">Ranked strictly on label completeness, ingredient disclosure, claim truthfulness &amp; compliance — not subjective healthiness.</p>
+          <button id="btn-load-leaderboard" class="btn-secondary" type="button">Load Transparency Leaderboard</button>
+          <div id="leaderboard-output" class="stack" style="margin-top:10px;"></div>
+        </div>
       </div>
     </section>
 

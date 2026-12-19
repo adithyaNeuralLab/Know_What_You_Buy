@@ -1,0 +1,1630 @@
+{
+  "fetched_at_utc": "2026-12-19T06:20:45Z",
+  "sources": [
+    "Open Food Facts (ODbL)",
+    "Open Beauty Facts (ODbL)",
+    "Open Products Facts (ODbL)",
+    "OpenAlex Scholarly Graph (CC0)"
+  ],
+  "counts": {
+    "food": 37,
+    "cosmetics": 15,
+    "household": 7,
+    "total_products": 59
+  },
+  "products": [
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111246721261",
+      "name": "Fromage Blanc Nature",
+      "brand": "Milky Food Professional",
+      "countries": [
+        "en:canada",
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "Lait de vache pasteurisé, Protéines de lait de vache, Crème de lait de vache, Ferment lactique, Amidon, Epaississant, Sorbate de potassium",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "c",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [
+        "E202"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 80.6,
+        "total_sugar_g": 4.0,
+        "added_sugar_g": 4.0,
+        "sodium_mg": 100.0,
+        "saturated_fat_g": 7.15,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 7.3
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035000430",
+      "name": "sidi ali",
+      "brand": "Sidi Ali",
+      "countries": [
+        "en:canada",
+        "en:france",
+        "en:morocco",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "une eau minérale naturelle",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 2.55,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035000058",
+      "name": "Eau minérale naturelle",
+      "brand": "Sidi Ali",
+      "countries": [
+        "en:canada",
+        "en:france",
+        "en:germany",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "100% mineral water",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 2.4,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035002175",
+      "name": "Eau minérale naturelle",
+      "brand": "Sidi Ali",
+      "countries": [
+        "en:canada",
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "sodium, calcium, magnesium, potassium, bicarbonates, sulfates, chlorides,",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111266962187",
+      "name": "Lait frais naturel demi écrémé",
+      "brand": "Jaouda",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:netherlands",
+        "en:united-states"
+      ],
+      "ingredients_text": "fresh pasteurised semi-skimmed milk with 15g/l of fat",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 45.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 1.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 3.1
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111242106949",
+      "name": "Jben",
+      "brand": "Jaouda",
+      "countries": [
+        "en:canada",
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "whole fresh milk, cream, stabilizers, starch, carrageenan, salt, lactic ferments\r\nfat 21%",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "d",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [
+        "E407"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 235.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 184.0,
+        "saturated_fat_g": 15.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 8.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3274080005003",
+      "name": "isabelle",
+      "brand": "Cristaline",
+      "countries": [
+        "en:belgium",
+        "en:cote-d-ivoire",
+        "en:france",
+        "en:germany",
+        "en:guadeloupe",
+        "en:italy",
+        "en:luxembourg",
+        "en:mali",
+        "en:martinique",
+        "en:netherlands",
+        "en:new-caledonia",
+        "en:switzerland",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "Eau de source Noemie\r\n\r\nCalcium Ca2+ 113 mg/l\r\nMagnesium Mg2+ 228 mg/l\r\nSodium Na 7 mg/l\r\nPotassium K 2 mg/l\r\nSilice SiOz 15 mg/l\r\nBicarbonates HCO3 - 447 mg/l\r\nSulfates SO42 - 53 mg/l\r\nChlorure Cl - 8 mg/l\r\nNitrates NO3 - &lt;2 mg/l\r\nFluor F - &lt;1 mg/l\r\npH 7.3",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [
+        "none"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 6.3,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "7622210449283",
+      "name": "Prince",
+      "brand": "LU",
+      "countries": [
+        "en:algeria",
+        "en:belgium",
+        "en:canada",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:guadeloupe",
+        "en:hungary",
+        "en:luxembourg",
+        "en:martinique",
+        "en:morocco",
+        "en:new-caledonia",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "实验-Ingredients-EN",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [
+        "eggs",
+        "gluten",
+        "milk",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E322",
+        "E322I",
+        "E500",
+        "E503"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 467.0,
+        "total_sugar_g": 32.0,
+        "added_sugar_g": 32.0,
+        "sodium_mg": 196.0,
+        "saturated_fat_g": 5.6,
+        "trans_fat_g": 0.0,
+        "fiber_g": 4.0,
+        "protein_g": 6.3
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111128000071",
+      "name": "Ain Saïss",
+      "brand": "Aïn Saïss",
+      "countries": [
+        "en:morocco"
+      ],
+      "ingredients_text": "Eau minérale naturelle",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111252421568",
+      "name": "اكوافينا",
+      "brand": "AQUAFINA",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "ouverture et avant le : Voir bouteille. après مياه مصفاة بتقنية اكوافينا هايدرو - 7 Eau purifiée par la technique Aquafina HydRO-7",
+      "ground_truth_nova": null,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.62,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111242100985",
+      "name": "بيرلي جبن طازج سادة",
+      "brand": "Jaouda",
+      "countries": [
+        "en:morocco"
+      ],
+      "ingredients_text": "lait ecremé, créme, ferments lactiques",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 101.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 3.5,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 7.6
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035000027",
+      "name": "Eau minérale naturelle",
+      "brand": "Sidi Ali",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "Eau minérale naturelle",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 2.6,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3760049790214",
+      "name": "Pain De Mie Bio",
+      "brand": "La Boulangère",
+      "countries": [
+        "en:france",
+        "en:luxembourg",
+        "en:switzerland"
+      ],
+      "ingredients_text": "wheat flour* 44%, water, whole wheat flour* 13%, brown cane sugar*, yeast, rapeseed oil*, apple cider vinegar*, wheat bran*, salt, wheat gluten*, ascorbic acid, possible traces of soy",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "c",
+      "ground_truth_allergens": [
+        "gluten"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 268.0,
+        "total_sugar_g": 6.3,
+        "added_sugar_g": 6.3,
+        "sodium_mg": 440.0,
+        "saturated_fat_g": 0.4,
+        "trans_fat_g": 0.0,
+        "fiber_g": 4.9,
+        "protein_g": 8.1
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035502828",
+      "name": "Eau minérale naturelle",
+      "brand": "Ain atlas",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "Eau minérale naturelle",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 48.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3046920029759",
+      "name": "Extra fine dark chocolate",
+      "brand": "Lindt",
+      "countries": [
+        "en:belgium",
+        "en:cyprus",
+        "en:finland",
+        "en:france",
+        "en:germany",
+        "en:ireland",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:portugal",
+        "en:spain",
+        "en:sweden",
+        "en:united-kingdom"
+      ],
+      "ingredients_text": "cocoa mass, cocoa butter, low fat cocoa powder, sugar",
+      "ground_truth_nova": 3,
+      "ground_truth_nutriscore": "d",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 592.0,
+        "total_sugar_g": 7.0,
+        "added_sugar_g": 7.0,
+        "sodium_mg": 12.0,
+        "saturated_fat_g": 30.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 11.0,
+        "protein_g": 10.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "5449000054227",
+      "name": "Coca-Cola Original Taste",
+      "brand": "Coca-Cola",
+      "countries": [
+        "en:algeria",
+        "en:armenia",
+        "en:austria",
+        "en:azerbaijan",
+        "en:belarus",
+        "en:belgium",
+        "en:bulgaria",
+        "en:cameroon",
+        "en:croatia",
+        "en:france",
+        "en:germany",
+        "en:greece",
+        "en:hungary",
+        "en:italy",
+        "en:kazakhstan",
+        "en:morocco",
+        "en:pakistan",
+        "en:poland",
+        "en:portugal",
+        "en:reunion",
+        "en:russia",
+        "en:senegal",
+        "en:serbia",
+        "en:spain",
+        "en:sweden",
+        "en:switzerland",
+        "en:tunisia",
+        "en:turkey",
+        "en:ukraine",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "Water, fructose - glucose syrup, carbon dioxide, colorant: e150d, acid: phosphoric acid, natural flavorings (including caffeine).",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [
+        "E150D",
+        "E290",
+        "E338"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 42.0,
+        "total_sugar_g": 10.6,
+        "added_sugar_g": 10.6,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111032009665",
+      "name": "Semi-skimmed milk",
+      "brand": "Salim",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "lait partiellement écrémé",
+      "ground_truth_nova": 3,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 45.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 1.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 3.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3329770077003",
+      "name": "Skyr nature 0%",
+      "brand": "Yoplait",
+      "countries": [
+        "en:algeria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:ireland",
+        "en:united-kingdom"
+      ],
+      "ingredients_text": "Fat free yogurt (_Milk_).",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 57.0,
+        "total_sugar_g": 3.6,
+        "added_sugar_g": 3.6,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.1,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 9.5
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111242100206",
+      "name": "Le nature",
+      "brand": "Jaouda",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "whole fresh milk, skimmed milk powder, starch, selected lactic ferment",
+      "ground_truth_nova": 3,
+      "ground_truth_nutriscore": null,
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 161.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 7.6
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3760049798609",
+      "name": "Pain de mie grandes tranches Seigle & Graines 500g",
+      "brand": "La Boulangère",
+      "countries": [
+        "en:france",
+        "en:luxembourg"
+      ],
+      "ingredients_text": "wheat flour* 41%, water, brown flax seeds 6,1%, yellow flax seeds 6,1%, hulled sunflower seeds 6%, rye flour 5,1%, wheat gluten, roasted malted barley flour, yeast, barley malt extract, salt, vinegar, natural flavouring (contains alcohol), preservative: calcium propionate, antioxidant: acerola extract, possible traces of eggs, milk, sesame seeds, soya and mustard, * ingredient from french fair trade,",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [
+        "gluten"
+      ],
+      "ground_truth_additives": [
+        "E282"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 297.0,
+        "total_sugar_g": 4.2,
+        "added_sugar_g": 4.2,
+        "sodium_mg": 384.0,
+        "saturated_fat_g": 1.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 7.2,
+        "protein_g": 12.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3168930010265",
+      "name": "cruesly mélange de noix",
+      "brand": "Quaker",
+      "countries": [
+        "en:belgium",
+        "en:france",
+        "en:french-polynesia",
+        "en:germany",
+        "en:guadeloupe",
+        "en:italy",
+        "en:luxembourg",
+        "en:martinique",
+        "en:netherlands",
+        "en:reunion",
+        "en:slovenia",
+        "en:spain",
+        "en:switzerland",
+        "en:united-kingdom"
+      ],
+      "ingredients_text": "whole oats 32%, whole wheat 18%, glucose syrup, sunflower oil, sugar, toasted almonds 4, 2%, hazelnuts 4%, oligofructose, pecans 1, 5%, wheat flour, rice flour, brazil nuts 1%, honey, natural flavours, antioxidant tocopherol, may contain traces of milk, soy and sesame.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "gluten",
+        "nuts",
+        "avoine"
+      ],
+      "ground_truth_additives": [
+        "E306"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 462.0,
+        "total_sugar_g": 12.0,
+        "added_sugar_g": 12.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 2.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 10.0,
+        "protein_g": 8.5
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "06175700",
+      "name": "Tartines craquantes au sarrasin imp",
+      "brand": "Ekibio",
+      "countries": [
+        "en:belgium",
+        "en:france",
+        "en:lebanon",
+        "en:luxembourg",
+        "en:morocco",
+        "en:netherlands",
+        "en:senegal",
+        "en:switzerland"
+      ],
+      "ingredients_text": "Farine de maïs* (70%), farine de riz*, sel marin. * K issus de l'agriculture biologique. • sans sucres ajoutés(¹) (contient des sucres naturellement présents.",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "none"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 371.0,
+        "total_sugar_g": 2.6,
+        "added_sugar_g": 2.6,
+        "sodium_mg": 272.0,
+        "saturated_fat_g": 0.6,
+        "trans_fat_g": 0.0,
+        "fiber_g": 4.4,
+        "protein_g": 9.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3175680011480",
+      "name": "Sésame",
+      "brand": "Gerblé",
+      "countries": [
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:morocco",
+        "en:reunion",
+        "en:switzerland",
+        "en:united-states"
+      ],
+      "ingredients_text": "Farine de blé 57%, sucre de canne roux, huile de colza, sésame toasté 10,6%, germe de blé 5,4%, farine complète de blé 5,4%, arôme naturel, magnésium, émulsifiant : lécithines, poudres à lever (tartrates de potassium, carbonates de sodium, carbonates d'ammonium), sel de mer, amidon de blé, vitamines (E, PP, B6, B1, B9).",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "c",
+      "ground_truth_allergens": [
+        "gluten",
+        "sesame-seeds"
+      ],
+      "ground_truth_additives": [
+        "E322",
+        "E336",
+        "E500",
+        "E503"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 467.0,
+        "total_sugar_g": 17.0,
+        "added_sugar_g": 17.0,
+        "sodium_mg": 152.0,
+        "saturated_fat_g": 2.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 4.6,
+        "protein_g": 10.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3046920022651",
+      "name": "Noir Intense",
+      "brand": "Lindt",
+      "countries": [
+        "en:algeria",
+        "en:belgium",
+        "en:czech-republic",
+        "en:france",
+        "en:germany",
+        "en:guadeloupe",
+        "en:italy",
+        "en:morocco",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "ingredients_text": "cocoa paste, sugar, cocoa butter, vanilla,",
+      "ground_truth_nova": 3,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 566.0,
+        "total_sugar_g": 30.0,
+        "added_sugar_g": 30.0,
+        "sodium_mg": 8.0,
+        "saturated_fat_g": 24.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 12.2,
+        "protein_g": 9.5
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3017620422003",
+      "name": "Nutella",
+      "brand": "Ferrero",
+      "countries": [
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:luxembourg"
+      ],
+      "ingredients_text": "sugar, palm oil, HAZELNUTS (13%), skimmed MILK powder (8.7%), low-fat cocoa (7.4%), emulsifiers: lecithins (SOYA), vanillin.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [
+        "milk",
+        "nuts",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E322"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 539.0,
+        "total_sugar_g": 56.3,
+        "added_sugar_g": 56.3,
+        "sodium_mg": 42.8,
+        "saturated_fat_g": 10.6,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 6.3
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3046920022606",
+      "name": "Excellence 85% cacao",
+      "brand": "Lindt",
+      "countries": [
+        "en:algeria",
+        "en:austria",
+        "en:belgium",
+        "en:france",
+        "en:germany",
+        "en:italy",
+        "en:morocco",
+        "en:netherlands",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "ingredients_text": "Pâte de cacao, cacao maigre, beurre de cacao, cassonade, vanille bourbon naturelle en gousse.",
+      "ground_truth_nova": 3,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 584.0,
+        "total_sugar_g": 15.0,
+        "added_sugar_g": 15.0,
+        "sodium_mg": 8.0,
+        "saturated_fat_g": 27.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 12.5
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3760020507350",
+      "name": "Pur beurre de cacahuète",
+      "brand": "Jardin Bio étic",
+      "countries": [
+        "en:belgium",
+        "en:france",
+        "en:guadeloupe",
+        "en:morocco",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland"
+      ],
+      "ingredients_text": "Peanuts from organic agriculture.",
+      "ground_truth_nova": 1,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "peanuts"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 628.0,
+        "total_sugar_g": 5.1,
+        "added_sugar_g": 5.1,
+        "sodium_mg": 8.0,
+        "saturated_fat_g": 9.9,
+        "trans_fat_g": 0.0,
+        "fiber_g": 6.5,
+        "protein_g": 27.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111203006653",
+      "name": "La Hollandaise Cheddar",
+      "brand": "la Hollandaise",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "حليب خالي من الدسم مشكل، شيدر 25%، زبدة، أملاح مستحلبة (E452، E341، E450)، بروتينات الحليب، ملح، مادة حافظة: سوربات البوتاسيوم، الكالسيوم، فيتامين E,D,A",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "d",
+      "ground_truth_allergens": [
+        "milk"
+      ],
+      "ground_truth_additives": [
+        "E341",
+        "E450",
+        "E452"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 270.0,
+        "total_sugar_g": 6.0,
+        "added_sugar_g": 6.0,
+        "sodium_mg": 600.0,
+        "saturated_fat_g": 12.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 9.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "8052575090254",
+      "name": "Rigoni di Asiago - Nocciolata bio",
+      "brand": "Rigoni di Asiago",
+      "countries": [
+        "en:belgium",
+        "en:france",
+        "en:reunion",
+        "en:switzerland"
+      ],
+      "ingredients_text": "sugar*, hazelnut paste* 18.5%, sunflower oil*, skimmed milk powder*, low-fat cocoa powder* 6.5%, cocoa butter*, emulsifier: soy lecithin*, vanilla extract*, *organic",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [
+        "milk",
+        "nuts",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E322",
+        "E322I"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 544.0,
+        "total_sugar_g": 51.0,
+        "added_sugar_g": 51.0,
+        "sodium_mg": 48.0,
+        "saturated_fat_g": 5.7,
+        "trans_fat_g": 0.0,
+        "fiber_g": 3.6,
+        "protein_g": 8.1
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3017620425035",
+      "name": "Nutella",
+      "brand": "Nutella",
+      "countries": [
+        "en:algeria",
+        "en:belgium",
+        "en:bulgaria",
+        "en:france",
+        "en:germany",
+        "en:guadeloupe",
+        "en:india",
+        "en:italy",
+        "en:luxembourg",
+        "en:martinique",
+        "en:morocco",
+        "en:reunion",
+        "en:spain",
+        "en:switzerland",
+        "en:tunisia",
+        "en:united-kingdom",
+        "en:united-states"
+      ],
+      "ingredients_text": "UARE ALLE CAD be nutella FERRERO Da co 2252 336 KALE",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [
+        "milk",
+        "nuts",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E322",
+        "E322I"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 539.0,
+        "total_sugar_g": 56.3,
+        "added_sugar_g": 56.3,
+        "sodium_mg": 42.8,
+        "saturated_fat_g": 10.6,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 6.3
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111035003035",
+      "name": "Oulmes natural carbonated water",
+      "brand": "Oulmès",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "Natural carbonated water 100%",
+      "ground_truth_nova": null,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 0.0,
+        "total_sugar_g": 0.0,
+        "added_sugar_g": 0.0,
+        "sodium_mg": 0.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "6111031005064",
+      "name": "Tonik",
+      "brand": "Tonik",
+      "countries": [
+        "en:france",
+        "en:morocco",
+        "en:united-states"
+      ],
+      "ingredients_text": "Farine de Blé, Sucre, Huile Végétale Non-Hydrogénée (Palme), Perméat de Lactosérum (De Lait), Cacao Maigre en Poudre, Emulsifiant (E322-Lécithine de Soja), Poudre à Lever (E500ii), Arôme Artificiel (Vanilline), Sel. Contient: Lait, Blé (Gluten), Soja.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "e",
+      "ground_truth_allergens": [
+        "gluten",
+        "milk",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E322",
+        "E500",
+        "E500II"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 504.0,
+        "total_sugar_g": 40.0,
+        "added_sugar_g": 40.0,
+        "sodium_mg": 88.0,
+        "saturated_fat_g": 11.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.4,
+        "protein_g": 4.3
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3229820100234",
+      "name": "Fourrés Chocolat Noir",
+      "brand": "Bjorg",
+      "countries": [
+        "en:france",
+        "en:germany",
+        "en:luxembourg",
+        "en:reunion",
+        "en:switzerland"
+      ],
+      "ingredients_text": "_Wheat_ flour 39%, dark chocolate 25% (cocoa mass, cane sugar, cocoa butter), unrefined brown cane sugar, wholemeal _wheat_ flour 15%, oleic sunflower oil, natural vanilla flavouring, skimmed _milk_ powder, sea salt, raising agents: ammonium carbonates, sodium carbonates, thickener: acacia gum, antioxidant: rosemary extract.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "d",
+      "ground_truth_allergens": [
+        "gluten",
+        "milk",
+        "soybeans"
+      ],
+      "ground_truth_additives": [
+        "E414",
+        "E502"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 476.0,
+        "total_sugar_g": 27.0,
+        "added_sugar_g": 27.0,
+        "sodium_mg": 196.0,
+        "saturated_fat_g": 6.3,
+        "trans_fat_g": 0.0,
+        "fiber_g": 5.2,
+        "protein_g": 7.6
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3228857002344",
+      "name": "Pain de mie american sandwich complet sans sucres ajoutés 600g",
+      "brand": "Harrys",
+      "countries": [
+        "en:france"
+      ],
+      "ingredients_text": "Farine complète de BLÉ 39,3%, eau, farine de BLÉ 26,7%, huile de colza, fibre de chicorée, arôme (contient alcool), sel, vinaigre, farine de SEIGLE maltée, levure, gluten de BLÉ, levure désactivée, extrait d'acérola. Peut contenir des traces d'OEUFS, SOJA, LAIT, FRUITS À COQUE et GRAINES DE SÉSAME.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "b",
+      "ground_truth_allergens": [
+        "gluten"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 280.0,
+        "total_sugar_g": 3.6,
+        "added_sugar_g": 3.6,
+        "sodium_mg": 440.0,
+        "saturated_fat_g": 0.5,
+        "trans_fat_g": 0.0,
+        "fiber_g": 8.1,
+        "protein_g": 7.7
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "7311070032611",
+      "name": "KRISPROLLS Complets",
+      "brand": "Krisprolls",
+      "countries": [
+        "en:france",
+        "en:switzerland"
+      ],
+      "ingredients_text": "Farine de blé complet* (62%), farine de blé*, huile de colza*, huile de colza totalement hydrogénée, malt d'orge, levure, sel.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "a",
+      "ground_truth_allergens": [
+        "gluten"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 400.0,
+        "total_sugar_g": 1.1,
+        "added_sugar_g": 1.1,
+        "sodium_mg": 440.0,
+        "saturated_fat_g": 0.9,
+        "trans_fat_g": 0.0,
+        "fiber_g": 8.3,
+        "protein_g": 13.0
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "3284230006408",
+      "name": "Brioche Tranchée Bio 400g",
+      "brand": "La Boulangère",
+      "countries": [
+        "en:france",
+        "en:germany"
+      ],
+      "ingredients_text": "WHEAT flour*/** 54%, whole EGGS*/** 14%, brown cane sugar*, sunflower oil*, sourdough* (water, WHEAT*/** 2% and RYE* flours, yeasts), WHEAT GLUTEN*, natural vanilla flavouring* (contains alcohol*), salt, yeast, vanilla extract*, deactivated yeast. Possible traces of milk, mustard and soya. *Ingredients from Organic Farming. **Ingredients from French fair trade.",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "c",
+      "ground_truth_allergens": [
+        "eggs",
+        "gluten"
+      ],
+      "ground_truth_additives": [],
+      "nutrition_100g": {
+        "energy_kcal": 336.0,
+        "total_sugar_g": 13.0,
+        "added_sugar_g": 13.0,
+        "sodium_mg": 380.0,
+        "saturated_fat_g": 0.9,
+        "trans_fat_g": 0.0,
+        "fiber_g": 3.9,
+        "protein_g": 8.8
+      }
+    },
+    {
+      "source": "open_food_facts",
+      "category": "food",
+      "barcode": "5449000147417",
+      "name": "Pulpy",
+      "brand": "Cappy",
+      "countries": [
+        "en:bulgaria",
+        "en:france",
+        "en:georgia",
+        "en:moldova",
+        "en:morocco",
+        "en:turkey",
+        "en:united-states"
+      ],
+      "ingredients_text": "Water, sugar or fructose-glucose syrup, orange pulp (5%), orange juice concentrate, acidity regulators (citric acid, sodium citrate), thickening agents (acacia gum, glycerol esters of wood rosins), flavourings, antioxidant (ascorbic acid), colour (beta-carotene).",
+      "ground_truth_nova": 4,
+      "ground_truth_nutriscore": "d",
+      "ground_truth_allergens": [],
+      "ground_truth_additives": [
+        "E307",
+        "E330",
+        "E331",
+        "E414",
+        "E445",
+        "E950",
+        "E960A"
+      ],
+      "nutrition_100g": {
+        "energy_kcal": 21.0,
+        "total_sugar_g": 4.4,
+        "added_sugar_g": 4.4,
+        "sodium_mg": 16.0,
+        "saturated_fat_g": 0.0,
+        "trans_fat_g": 0.0,
+        "fiber_g": 0.0,
+        "protein_g": 0.0
+      }
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111242100992",
+      "name": "Perly",
+      "brand": "Jaouda",
+      "ingredients_text": "milk cream, cream, sugar, banana, bacteria",
+      "ground_truth_allergens": [
+        "banana",
+        "milk"
+      ]
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "8410757001090",
+      "name": "Crema Manos",
+      "brand": "S'nonas",
+      "ingredients_text": "Aqua, Glycerin, Isodecyl Oleate, Cetearyl Alcohol, Dimethicone, Cetyl Alcohol, Sodium Lauryl Sulfate, Sodium Cetearyl Sulfate, Parfum, Amyl Cinnamal, Benzyl Salicylate, Geraniol, Linalool, Citronellol, Eugenol, Benzyl Cinnamate, Hydroxycitronellal, Benzyl Alcohol, Propylene Glycol, Diazolidinyl Urea, Citric Acid, Methylparaben, Ethylparaben, Tocopherol",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "4810317002002",
+      "name": "True Dent Dentrifrice",
+      "brand": "Unknown",
+      "ingredients_text": "Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Cocamide Dea, Polyquaternium 7, Sodium Chloride, Glycerin, Tetrasodium Edta, Perfume, Citric Acid, Methylisothiazolinone, Methylchloroisothiazolinone",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "3600541177741",
+      "name": "68YN5T 400ml",
+      "brand": "Ultra doux",
+      "ingredients_text": "Aqua, Water, Sodium Laureth Sulfate, Coco-Betaine, Glycerin, Glycol Distearate, Sodium Chloride, Helianthus Annuus Seed Oil, Sunflower Seed Oil, Rosmarinus Officinalis Leaf Extract, Rosemary Leaf Extract, Persea Gratissima Oil, Avocado Oil, Butyrospermum Parkii Butter, Shea Butter, Guar Hydroxypropyltrimonium Chloride, Sodium Benzoate, Citric Acid, Polyquaternium-10, Tocopherol, PPG-5-Ceteth-20, Sodium Hydroxide, CI 15985, CI 19140, Yellow 5, Linalool, Coumarin, Benzyl Alcohol, Parfum, Fragrance",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "3600551119922",
+      "name": "Lait de toilette très doux",
+      "brand": "Mixa",
+      "ingredients_text": "AQUA/WATER, GLYCERIN, ISOPROPYL PALMITATE, CETEARYL ALCOHOL, GLYCINE SOJA OIL/SOYBEAN OIL, PRUNUS AMYGDALUS DULCIS OIL/SWEET ALMOND OIL, GLYCERYL STEARATE, PEG-100 STEARATE, SODIUM HYDROXIDE, AMMONIUM POLYACRYLOYLDIMETHYL TAURATE, CAPRYLOYL GLYCINE, CAPRYLYL GLYCOL, XANTHAN GUM, TOCOPHEROL, PARFUM/FRAGRANCE (F.LL. Z70044907/1).",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111056012986",
+      "name": "cadum",
+      "brand": "cadum",
+      "ingredients_text": "Aqua, Sodium Laureth Sulfate, Cocamide MEA, Sodium Chloride, Behentrimonium Chloride, Dimethicone, Myristic Acid, Polyquaternium-7, Glycerin, Parfum, Disodium EDTA, Sodium Benzoate, Sodium Salicylate, PEG-45M, Citric Acid, Cetrimonium Chloride, PEG-7 Glyceryl Cocoate, Hydrolyzed Egg Protein, Limonene, Linalool, Hexyl Cinnamal, Benzyl Salicylate, CI 19140, CI 47005",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111245591063",
+      "name": "Dalaa 550 feuilles",
+      "brand": "Unknown",
+      "ingredients_text": "No Eco 0801 000 010\nDalaa\nDistribue par ES\nRue lbnou Al Moutaz, res. Le Joyau I\nn1 etage, App. 2-Casablanca\nTel  212 522 327 200-Fax  212 522 327 205\nFabrique par: Jeesr Industries\nLot Al Baraka Rue Al Watassiyine\nZone Industrielle BERRECHID-MAROC\n(212) 5 22 32 72 00ILG:\n(212) 5 22 32 72 05:S\nTel 12121 5 223\nFax: (212) 5 22 32 72 05\nMouchoirs tres doux Jos\n6111245 591063\nSLA6\ndalaa@novatis-group.com\nE-mail: dalaa@novatis-group.com",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111245596099",
+      "name": "Lingette Bebe 120x",
+      "brand": "Dalaa Baby",
+      "ingredients_text": "Cyclopentasiloxane, Aluminum Zirconium Tetrachlorohydrex GLY, Stearyl Alcohol, C12-15 Alkyl Benzoate, PPG-14 Butyl Ether, Hydrogenated Castor O, PEG-8, Dimethicone, Parfum, Silica, Polyethylene, Helianthus Annuus Seed Oil, Steareth-100, BHT, Alpha-Isomethyl lonone, Benzyl Alcohol, Benzyl Salicylate, Citronellol, Coumarin, Heryl Cinnamal, Limonene, Linalool",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "42164104",
+      "name": "Creme",
+      "brand": "NIVEA",
+      "ingredients_text": "Aqua, Paraffinum Liquidum, Cera Microcristallina, Glycerin, Lanolin Alcohol (Eucerit®), Paraffin, Panthenol, Magnesium Sulfate, Decyl Oleate, Octyldodecanol, Aluminum Stearates, Citric Acid, Magnesium Stearate, Limonene, Geraniol, Hydroxycitronellal, Linalool, Citronellol, Benzyl Benzoate, Cinnamyl Alcohol, Parfum",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "4066447341942",
+      "name": "Deocreme mit Natron und Zink",
+      "brand": "Balea",
+      "ingredients_text": "ETHYLHEXYL STEARATE - ZEA MAYS STARCH - CERA ALBA - SODIUM BICARBONATE - BUTYROS-PERMUM PARKII BUTTER - CI 77947 - AQUA - GOSSYPIUM HERBACEUM SEED OIL - SILICA - PARFUM - BENZYL - LINALOOL - LIMONENE",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "4000196901163",
+      "name": "Glysolid",
+      "brand": "Unknown",
+      "ingredients_text": "AQUA, GLYCERIN, CETEARYL ALCOHOL DECYL OLEATE, CETEARETH-12, SODIUM CETEARYL LFATE, CETEARETH-20, DIMETHICONE, SILICA, PHENCIYETHANOL ALLANTOIN, METHYLPARABEN, PARFUM, 2-BROMO-2 NITROPROPANE-1,3 DIOL PROPYLPARABEN, COUMARIN, BENZYL SALICYLATE, LINALOOL, LIMONENE, CITRONELLOL, ALPHA-ISOMETHYL IONONE, HEXYL CINNAMAL BENZYL BENZOATE, GERANIOL MADE IN GERMANY ISDEUGENOL ١٧ 12 M 4 000196 901163 صنع في المانيا ماركة مسجلة / Registered trademark of ® BURNUS GMBH-D-64293 DARMSTADT Contents مل / 125ml ترطيب تنعيم حماية للبشرة",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111056013082",
+      "name": "Cadum",
+      "brand": "Unknown",
+      "ingredients_text": "Aqua, Sodium Laureth Sulfate, Cocamide MEA, Sodium Chloride, Behenyl Alcohol, Dimethicone, Myristic Acid, Polyquaternium-7, Parfum, Citric Acid, Glycol Distearate, PEG-12 Distearate, Tetrasodium EDTA, Sodium Benzoate, Sodium Salicylate, PEG-55 Propylene Glycol Oleate, Luteum Ovi Powder, Moroccan Lava Clay, Citronellol, Geraniol, Linalool, CI 17200, CI 42051, CI 47005.",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "6111260265291",
+      "name": "Kalos",
+      "brand": "Kalos",
+      "ingredients_text": "prunus amygdalus dulcis oil, glycerin, caprylic/capric triglyceride, cetearyl alcohol, polyglyceryl-3 methylglucose distearate, argania spinosa kernel oil, glyceryl stearate, cetearyl glucoside, benzyl alcohol, parfum, methylene bis-benzotriazolyl tetramethylbutylphenol, xanthan gum, dehydroacetic acid, propylene glycol, tocopherol, denatonium benzoate, limonene, hexyl cinnamal, citroellol, linalool",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "4003143005402",
+      "name": "novobac",
+      "brand": "p.n.f",
+      "ingredients_text": "Aqua, Allantoïne, Sweet Almond Oil, Tocopherol Acetate/Vitamine E, Lanolin, Paraffinum Liquidum, Glyceryl Stearate, Cetyl Alcohol, Sorbic Acid, Triethanolamine, Stearic Acid, Conservateurs, Parfum",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_beauty_facts",
+      "category": "cosmetics",
+      "barcode": "5410076651627",
+      "name": "Champoings",
+      "brand": "Pantene",
+      "ingredients_text": "Aqua, Sodium Laureth Sulfate, Sodium Lauryl Sulfate, Dimethicone, Glycol Distearate, Cocamidopropyl Betaine, Sodium Citrate, Cocamide MEA, Parfum, Sodium Xylenesulfonate, Sodium Chloride, Benzyl Alcohol, Climbazole, Citric Acid, Sodium Benzoate, Guar Hydroxypropyltrimonium Chloride, Glyceryl Oleate, Tetrasodium EDTA, Sodium Hydroxide, Panthenol, Panthenyl Ethyl Ether, Hexyl Cinnamal, Magnesium Nitrate, Methylchloroisothiazolinone, Magnesium Chloride, Methylisothiazolinone",
+      "ground_truth_allergens": []
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "7640154260283",
+      "name": "gff",
+      "brand": "Marlboro",
+      "ingredients_text": "قطران 12 مج نيكوتين 6.9 مع الكربون 12 مج"
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "6111259733749",
+      "name": "Super dégraissant vaisselle citron",
+      "brand": "ONI",
+      "ingredients_text": "Matière active &gt; 18%, Conservateurs, Agents amollissants, Colorants, xxx"
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "01230331",
+      "name": "Cigarettes",
+      "brand": "Great Lakes Wellness",
+      "ingredients_text": "Turkish & Domestic Blends of signature Tobaccos"
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "6118000090762",
+      "name": "Rinomicine",
+      "brand": "chips11",
+      "ingredients_text": "chlorpheniramine maleate, phenylephrine hydrochloride, salicylamide, paracetamol, caffeine, ascorbic acid, saccharose, orange S"
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "4068706894343",
+      "name": "HighProtein müesli blueberry",
+      "brand": "Golden Bridge",
+      "ingredients_text": "Flocons d'avoine complète 34 %, gluten de blé, maltitol, morceaux de chocolat blanc 8,0 %, farine de blé, huile de tournesol, amandes effilées 3,0 %, myrtilles lyophilisées 2,0 %, farine de riz, arôme naturel, extraits riches en tocopherols."
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "5060043225353",
+      "name": "Low Sugar Granola Nuts & Seeds",
+      "brand": "Lizi's",
+      "ingredients_text": "Wholegrain oat flakes (65%), rapeseed oil, seeds (8%) [pumpkin, sunflower], nuts (7%) [whole almonds, hazelnut pieces], crisped rice (rice flour, wheat flour [wheat flour, calcium carbonate, niacin, iron, thiamine], malted barley flour, sunflower oil), toasted coconut chips, black treacle, agave syrup."
+    },
+    {
+      "source": "open_products_facts",
+      "category": "household",
+      "barcode": "5060033821114",
+      "name": "Cleaning Paste",
+      "brand": "Cleaning",
+      "ingredients_text": "99% Natural Ingredients"
+    }
+  ],
+  "literature": {
+    "aspartame": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W1671063336",
+        "doi": "https://doi.org/10.1007/978-1-4419-6488-5",
+        "title": "Sensory Evaluation of Food: Principles and Practices",
+        "year": 2010,
+        "cited_by_count": 4932,
+        "type": "book"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2808457437",
+        "doi": "https://doi.org/10.1136/bmj.k2179",
+        "title": "Role of the gut microbiota in nutrition and health",
+        "year": 2018,
+        "cited_by_count": 2960,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2150326634",
+        "doi": "https://doi.org/10.1017/s0007114510003363",
+        "title": "Prebiotic effects: metabolic and health benefits",
+        "year": 2010,
+        "cited_by_count": 2530,
+        "type": "review"
+      }
+    ],
+    "sodium benzoate": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W3011366455",
+        "doi": "https://doi.org/10.1021/acs.jnatprod.9b01285",
+        "title": "Natural Products as Sources of New Drugs over the Nearly Four Decades from 01/1981 to 09/2019",
+        "year": 2020,
+        "cited_by_count": 9040,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2053322034",
+        "doi": "https://doi.org/10.1289/ehp.99107s6907",
+        "title": "Pharmaceuticals and Personal Care Products in the Environment: Agents of Subtle Change?",
+        "year": 1999,
+        "cited_by_count": 5729,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2747068608",
+        "doi": "https://doi.org/10.1080/16546628.2017.1361779",
+        "title": "Anthocyanidins and anthocyanins: colored pigments as food, pharmaceutical ingredients, and the potential health benefits",
+        "year": 2017,
+        "cited_by_count": 3767,
+        "type": "review"
+      }
+    ],
+    "retinol": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2053322034",
+        "doi": "https://doi.org/10.1289/ehp.99107s6907",
+        "title": "Pharmaceuticals and Personal Care Products in the Environment: Agents of Subtle Change?",
+        "year": 1999,
+        "cited_by_count": 5729,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W3107533236",
+        "doi": "https://doi.org/10.1038/s41572-020-00224-3",
+        "title": "Head and neck squamous cell carcinoma",
+        "year": 2020,
+        "cited_by_count": 5022,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W4389883657",
+        "doi": "https://doi.org/10.59566/ijbs.2008.4089",
+        "title": "Free Radicals, Antioxidants in Disease and Health",
+        "year": 2008,
+        "cited_by_count": 4300,
+        "type": "article"
+      }
+    ],
+    "titanium dioxide": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2155118487",
+        "doi": "https://doi.org/10.1289/ehp.7339",
+        "title": "Nanotoxicology: An Emerging Discipline Evolving from Studies of Ultrafine Particles",
+        "year": 2005,
+        "cited_by_count": 9227,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2890167612",
+        "doi": "https://doi.org/10.1186/s12951-018-0392-8",
+        "title": "Nano based drug delivery systems: recent developments and future prospects",
+        "year": 2018,
+        "cited_by_count": 7782,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2017428530",
+        "doi": "https://doi.org/10.1016/j.pnsc.2008.07.014",
+        "title": "Progress in electrical energy storage system: A critical review",
+        "year": 2009,
+        "cited_by_count": 4767,
+        "type": "review"
+      }
+    ],
+    "palm oil": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W4327810158",
+        "doi": "https://doi.org/10.48550/arxiv.2303.08774",
+        "title": "GPT-4 Technical Report",
+        "year": 2023,
+        "cited_by_count": 58267,
+        "type": "preprint"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2909678677",
+        "doi": "https://doi.org/10.1016/s0140-6736(18)31788-4",
+        "title": "Food in the Anthropocene: the EAT–Lancet Commission on healthy diets from sustainable food systems",
+        "year": 2019,
+        "cited_by_count": 14162,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W4390041933",
+        "doi": "https://doi.org/10.48550/arxiv.2312.11805",
+        "title": "Gemini: A Family of Highly Capable Multimodal Models",
+        "year": 2023,
+        "cited_by_count": 13257,
+        "type": "preprint"
+      }
+    ],
+    "sodium lauryl sulfate": [
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W3044700892",
+        "doi": "https://doi.org/10.7150/thno.45413",
+        "title": "Silver nanoparticles: Synthesis, medical applications and biosafety",
+        "year": 2020,
+        "cited_by_count": 1565,
+        "type": "article"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W2601284383",
+        "doi": "https://doi.org/10.3390/ma10040334",
+        "title": "Calcium Phosphate Bioceramics: A Review of Their History, Structure, Properties, Coating Technologies and Biomedical Applications",
+        "year": 2017,
+        "cited_by_count": 1312,
+        "type": "review"
+      },
+      {
+        "source": "OpenAlex",
+        "id": "https://openalex.org/W3000743283",
+        "doi": "https://doi.org/10.3390/ijms21020487",
+        "title": "Chitosan Derivatives and Their Application in Biomedicine",
+        "year": 2020,
+        "cited_by_count": 1096,
+        "type": "review"
+      }
+    ]
+  }
+}

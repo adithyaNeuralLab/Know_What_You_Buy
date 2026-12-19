@@ -35,6 +35,20 @@ from app.services.crowdsourcing_service import (
 from app.services.cumulative_exposure import analyze_shelf_exposure
 from app.services.ocr_pipeline import run_ocr_pipeline
 from app.services.rag_assistant import answer_grounded_question
+from app.services.intelligence.authenticity_verifier import verify_product_authenticity
+from app.services.intelligence.ecosystem_analytics import (
+    build_offline_regional_sync_pack,
+    compute_public_transparency_leaderboard,
+    compute_research_analytics,
+)
+from app.services.intelligence.evidence_explorer import explore_scientific_evidence
+from app.services.intelligence.ingredient_graph import build_ingredient_graph
+from app.services.intelligence.kwyb_intelligence_engine import run_kwyb_intelligence_engine
+from app.services.intelligence.misinformation_detector import check_claim_for_misinformation
+from app.services.intelligence.regional_intelligence import query_regional_products
+from app.services.intelligence.shopping_cart_analyzer import analyze_smart_shopping_cart
+from app.services.intelligence.visual_search import visual_search_product
+from app.services.intelligence.voice_assistant import answer_voice_shopping_query
 
 
 def _make_profile(raw: Dict[str, Any] | None) -> UserProfile:
@@ -114,6 +128,39 @@ class KwybHandler(BaseHTTPRequestHandler):
                 "ingredients": [e.to_dict() for e in entries],
                 "disclaimer": MEDICAL_DISCLAIMER,
             })
+            return
+
+        if path == "/api/v2/intelligence/leaderboard":
+            jur = qs.get("jurisdiction", ["IN"])[0]
+            self._send_json(compute_public_transparency_leaderboard(jurisdiction=jur))
+            return
+
+        if path == "/api/v2/intelligence/research/analytics":
+            self._send_json(compute_research_analytics())
+            return
+
+        if path == "/api/v2/intelligence/offline-sync":
+            reg = qs.get("region", ["IN"])[0]
+            self._send_json(build_offline_regional_sync_pack(region=reg))
+            return
+
+        if path == "/api/v2/intelligence/evidence":
+            q = qs.get("q", [""])[0]
+            self._send_json(explore_scientific_evidence(q))
+            return
+
+        if path == "/api/v2/intelligence/graph":
+            raw_ids = qs.get("ingredients", [""])[0]
+            ids = [x.strip() for x in raw_ids.split(",") if x.strip()] if raw_ids else None
+            self._send_json(build_ingredient_graph(focus_ingredient_ids=ids))
+            return
+
+        if path == "/api/v2/intelligence/regional":
+            self._send_json(query_regional_products(
+                state_code=qs.get("state", [None])[0],
+                category=qs.get("category", [None])[0],
+                query=qs.get("q", [None])[0],
+            ))
             return
 
         # Serve static frontend files
@@ -207,6 +254,59 @@ class KwybHandler(BaseHTTPRequestHandler):
 
         if path == "/api/v1/privacy/consent":
             self._send_json(record_privacy_consent(body.get("user_id", "anon"), bool(body.get("consent_health_processing", True)), bool(body.get("on_device_only", False))))
+            return
+
+        if path == "/api/v2/intelligence/analyze":
+            pid = body.get("product_id_or_barcode", "")
+            prod = find_product_by_id(pid) or find_product_by_barcode(pid)
+            if not prod:
+                self._send_json({"error": "Product not found"}, status=404)
+                return
+            self._send_json(run_kwyb_intelligence_engine(
+                prod,
+                profile=_make_profile(body.get("profile")),
+                batch_number=body.get("batch_number"),
+                mfg_date=body.get("mfg_date"),
+                expiry_date=body.get("expiry_date"),
+                fssai_license=body.get("fssai_license"),
+                net_weight_g=float(body.get("net_weight_g", 100.0)),
+            ))
+            return
+
+        if path == "/api/v2/intelligence/authenticity/verify":
+            self._send_json(verify_product_authenticity(**{k: v for k, v in body.items() if k in (
+                "barcode", "batch_number", "mfg_date", "expiry_date", "fssai_license",
+                "claimed_country_of_origin", "qr_payload", "visual_fingerprint", "reference_visual_fingerprint"
+            )}))
+            return
+
+        if path == "/api/v2/intelligence/cart/analyze":
+            pids = body.get("product_ids", [])
+            prods = [p for pid in pids if (p := (find_product_by_id(pid) or find_product_by_barcode(pid)))]
+            self._send_json(analyze_smart_shopping_cart(prods, profile=_make_profile(body.get("profile")), budget_inr=body.get("budget_inr")))
+            return
+
+        if path == "/api/v2/intelligence/misinformation/check":
+            self._send_json(check_claim_for_misinformation(body.get("claim_text", "")))
+            return
+
+        if path == "/api/v2/intelligence/visual-search":
+            self._send_json(visual_search_product(
+                packaging_text=body.get("packaging_text", ""),
+                detected_logos=body.get("detected_logos"),
+                dominant_colors=body.get("dominant_colors"),
+                category_hint=body.get("category_hint"),
+            ))
+            return
+
+        if path == "/api/v2/intelligence/voice/ask":
+            prod = find_product_by_id(body["product_id"]) if body.get("product_id") else None
+            self._send_json(answer_voice_shopping_query(
+                body.get("utterance", ""),
+                product=prod,
+                profile=_make_profile(body.get("profile")),
+                language=body.get("language", "en"),
+            ))
             return
 
         self._send_json({"error": "Endpoint not found"}, status=404)
